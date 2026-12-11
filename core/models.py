@@ -798,12 +798,31 @@ class PopupCard(models.Model):
         POPUP = 'POPUP', 'Popup Modal'
         BANNER = 'BANNER', 'Dashboard In-Feed Banner'
 
+    class DisplayMode(models.TextChoices):
+        STANDARD = 'STANDARD', 'Standard (copy on the creative)'
+        CREATIVE = 'CREATIVE', 'Creative only (art with a quiet CTA)'
+
+    class CtaStyle(models.TextChoices):
+        BUTTON = 'BUTTON', 'Solid button'
+        LINK = 'LINK', 'Text link'
+        NONE = 'NONE', 'No call to action'
+
+    class Overlay(models.TextChoices):
+        NONE = 'NONE', 'None (full brightness)'
+        SOFT = 'SOFT', 'Soft scrim'
+        STRONG = 'STRONG', 'Strong scrim'
+
     title = models.CharField(max_length=200, blank=True, null=True)
     description = models.TextField(blank=True, help_text="Optional text content for the card")
     image = models.CharField(max_length=500, blank=True, null=True, help_text="Image URL or Cloudinary CDN link")
     action_url = models.URLField(blank=True, max_length=500, help_text="Optional link when card is clicked")
     action_text = models.CharField(max_length=50, blank=True, default="Learn More", help_text="Text to display on the action button (e.g., 'Learn More', 'Buy Now')")
     placement_type = models.CharField(max_length=20, choices=Placement.choices, default=Placement.POPUP, help_text="Where this ad is displayed")
+    display_mode = models.CharField(max_length=20, choices=DisplayMode.choices, default=DisplayMode.STANDARD, help_text="In-feed banner: standard copy block, or the creative alone")
+    show_badge = models.BooleanField(default=True, help_text="In-feed banner: show the 'Special Announcement' badge")
+    show_description = models.BooleanField(default=True, help_text="In-feed banner: show the description body")
+    cta_style = models.CharField(max_length=20, choices=CtaStyle.choices, default=CtaStyle.BUTTON, help_text="In-feed banner: how the call to action is drawn")
+    overlay = models.CharField(max_length=20, choices=Overlay.choices, default=Overlay.NONE, help_text="In-feed banner: shade behind the copy so it stays readable on busy artwork")
     impressions_count = models.PositiveIntegerField(default=0, help_text="Total views/impressions")
     clicks_count = models.PositiveIntegerField(default=0, help_text="Total clicks on action button")
     

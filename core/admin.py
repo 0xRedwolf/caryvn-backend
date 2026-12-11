@@ -229,8 +229,8 @@ class APILogAdmin(admin.ModelAdmin):
 
 @admin.register(PopupCard)
 class PopupCardAdmin(admin.ModelAdmin):
-    list_display = ('title', 'is_active', 'order', 'action_url', 'created_at')
-    list_filter = ('is_active',)
+    list_display = ('title', 'placement_type', 'display_mode', 'is_active', 'order', 'action_url', 'created_at')
+    list_filter = ('is_active', 'placement_type', 'display_mode')
     search_fields = ('title', 'description')
     list_editable = ('is_active', 'order')
 

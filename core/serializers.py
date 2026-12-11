@@ -322,7 +322,8 @@ class PopupCardSerializer(serializers.ModelSerializer):
         model = PopupCard
         fields = (
             'id', 'title', 'description', 'image', 'action_url', 
-            'action_text', 'placement_type', 'impressions_count', 
+            'action_text', 'placement_type', 'display_mode', 'show_badge',
+            'show_description', 'cta_style', 'overlay', 'impressions_count', 
             'clicks_count', 'order', 'is_active', 'created_at'
         )
         read_only_fields = ('id', 'impressions_count', 'clicks_count', 'created_at')
