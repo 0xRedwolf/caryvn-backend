@@ -47,5 +47,15 @@ app.conf.beat_schedule = {
         'task': 'core.tasks.stuck_upstream_order_watchdog_task',
         'schedule': 30 * 60,  # Every 30 minutes
     },
+    # Auto-expire stale OTP orders and refund the wallet — every 60 seconds
+    'cleanup-expired-otp-orders-every-60-sec': {
+        'task': 'core.tasks.cleanup_expired_otp_orders_task',
+        'schedule': 60,  # Every 60 seconds
+    },
+    # Check ZapOTP upstream balance against alert threshold — every 15 minutes
+    'check-zapotp-balance-every-15-min': {
+        'task': 'core.tasks.check_zapotp_balance_task',
+        'schedule': 15 * 60,  # Every 15 minutes
+    },
 }
 app.conf.timezone = 'UTC'
